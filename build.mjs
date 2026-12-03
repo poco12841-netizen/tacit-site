@@ -1,5 +1,5 @@
-import { cp, mkdir, rm } from 'node:fs/promises';
+import { mkdir, rm, copyFile } from 'node:fs/promises';
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
-for (const file of ['index.html', 'styles.css', 'app.js']) await cp(file, `dist/${file}`);
-console.log('Tacit static site built successfully in dist/.');
+await copyFile('index.html', 'dist/index.html');
+console.log('Tacit single-file website built successfully in dist/.');
